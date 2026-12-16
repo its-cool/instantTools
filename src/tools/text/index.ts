@@ -10,3 +10,14 @@ registerTool({
   component: () => import('./TextDiff.vue'),
   keywords: ['diff', '对比', '文本', '差异', '比较', 'compare'],
 })
+
+registerTool({
+  id: 'url-codec',
+  name: 'URL 编解码',
+  description: 'URL 编码与解码，支持 encodeURIComponent / encodeURI 与表单空格转换',
+  category: 'text',
+  icon: 'Link',
+  route: '/text/url-codec',
+  component: () => import('./UrlCodec.vue'),
+  keywords: ['url', 'uri', 'encode', 'decode', '编码', '解码', '转义', '转码', 'escape'],
+})
