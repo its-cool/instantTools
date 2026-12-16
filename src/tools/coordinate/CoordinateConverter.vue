@@ -563,30 +563,32 @@ function clearBatch() {
 
             <div class="batch__table">
               <div class="batch__table-label">{{ resultColLabel }}</div>
-              <table class="result-table">
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>源坐标</th>
-                    <th>目标坐标</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="row in batchRows" :key="row.index" :class="{ 'row-invalid': !row.valid }">
-                    <td>{{ row.index }}</td>
-                    <td>{{ row.source }}</td>
-                    <td v-if="row.valid">
-                      {{ formatCoord(row.target![0], batchToMeta.type, batchEffectiveFormat) }}, {{
-                        formatCoord(row.target![1],
-                          batchToMeta.type, batchEffectiveFormat) }}
-                    </td>
-                    <td v-else class="cell-invalid">—</td>
-                  </tr>
-                  <tr v-if="!batchRows.length">
-                    <td colspan="3" class="cell-empty">输入坐标后自动转换</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div class="batch__table-scroll">
+                <table class="result-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>源坐标</th>
+                      <th>目标坐标</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="row in batchRows" :key="row.index" :class="{ 'row-invalid': !row.valid }">
+                      <td>{{ row.index }}</td>
+                      <td>{{ row.source }}</td>
+                      <td v-if="row.valid">
+                        {{ formatCoord(row.target![0], batchToMeta.type, batchEffectiveFormat) }}, {{
+                          formatCoord(row.target![1],
+                            batchToMeta.type, batchEffectiveFormat) }}
+                      </td>
+                      <td v-else class="cell-invalid">—</td>
+                    </tr>
+                    <tr v-if="!batchRows.length">
+                      <td colspan="3" class="cell-empty">输入坐标后自动转换</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -1070,6 +1072,12 @@ function clearBatch() {
   overflow: hidden;
 }
 
+.batch__table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
 .result-table {
   width: 100%;
   border-collapse: collapse;
@@ -1084,10 +1092,14 @@ function clearBatch() {
 }
 
 .result-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   background: var(--el-fill-color-light);
   font-weight: 600;
   font-size: 12px;
   color: var(--el-text-color-secondary);
+  box-shadow: inset 0 -1px 0 var(--el-border-color-lighter);
 }
 
 .result-table td {
@@ -1265,6 +1277,15 @@ function clearBatch() {
   .converter__coords,
   .batch__body {
     grid-template-columns: 1fr;
+  }
+
+  .batch__body {
+    grid-template-rows: 1fr 1fr;
+    min-height: 0;
+  }
+
+  .batch-textarea {
+    min-height: 120px;
   }
 
   .converter__center {
